@@ -138,7 +138,43 @@ function floorLines(spots) {
 // 디딤발이 어차피 도는 회전 동작들에 회전량만큼 나눠 보정한다(한 번에 10cm 안팎).
 export function compileForm(form) {
   const first = compile(form, new Vector3());
-  return compile(form, first.end.clone().negate().divideScalar(first.turnSum));
+  return retime(compile(form, first.end.clone().negate().divideScalar(first.turnSum)), form.tempo || 1);
+}
+
+// 고수 시범 영상의 빠르기에 맞춘다. tempo 0.8 이면 품새 전체가 0.8배 시간(더 빠르게).
+// 고수마다 다른 건 주로 동작 사이에 멈추는 시간이라, 기술을 뻗는 구간은 조금만 바꾸고
+// 멈춤(완성 뒤 ~ 다음 동작)을 주로 늘이고 줄인다. 두번지르기 두 주먹 사이는 그대로 둔다
+function retime(c, k) {
+  if (k === 1) return c;
+  const S = c.steps, segs = []; // [원래 시작, 원래 끝, 종류]
+  let at = 0;
+  const push = (b, kind) => { if (b > at + 1e-9) segs.push([at, b, kind]); at = Math.max(at, b); };
+  S.forEach((s, i) => {
+    push(s.t0, 'edge');
+    if (s.dbl === 2) { push(s.t1, 'pause'); return; }
+    const hit = s.hit ?? s.t1;
+    push(hit, (s.sounds || []).some((x) => x.kind === 'rustle') ? 'keep' : 'act'); // 천천히 하는 동작은 정해 둔 실제 초를 지킨다
+    push(s.dbl === 1 ? S[i + 1].hit : s.t1, s.dbl === 1 ? 'keep' : 'pause');
+  });
+  push(c.duration, 'edge');
+  // 영상에서 잰 길이는 첫 동작 시작 ~ 마지막 동작 끝(준비·바로 빼고)이라 그 구간을 맞춘다
+  const lo = S[1].t0, hi = S[S.length - 2].t1;
+  const len = (kind) => segs.filter((g) => g[2] === kind && g[0] >= lo - 1e-9 && g[1] <= hi + 1e-9).reduce((a, g) => a + g[1] - g[0], 0);
+  const A = len('act'), P = len('pause'), X = len('keep') + len('edge');
+  const m = Math.min(1.12, Math.max(0.85, k));                  // 기술 구간
+  const p = Math.max(0.3, (k * (hi - lo) - m * A - X) / P);     // 멈춤 구간
+  const rate = { act: m, pause: p, keep: 1, edge: 1 };
+  const knots = [[0, 0]];
+  for (const [a, b, kind] of segs) knots.push([b, knots[knots.length - 1][1] + (b - a) * rate[kind]]);
+  const lerp = (x, i, j) => {
+    if (x <= knots[0][i]) return x - knots[0][i] + knots[0][j];
+    for (let n = 1; n < knots.length; n++) if (x <= knots[n][i]) { const [a, b] = [knots[n - 1], knots[n]]; return b[i] === a[i] ? b[j] : a[j] + (x - a[i]) * (b[j] - a[j]) / (b[i] - a[i]); }
+    const z = knots[knots.length - 1]; return x - z[i] + z[j];
+  };
+  const f = (x) => lerp(x, 0, 1), g = (x) => lerp(x, 1, 0);
+  const sd = (x) => ({ ...x, t: f(x.t), ...(x.dur ? { dur: f(x.t + x.dur) - f(x.t) } : {}) });
+  const st = (s) => ({ ...s, t0: f(s.t0), t1: f(s.t1), ...(s.hit !== undefined ? { hit: f(s.hit) } : {}), loop: s.loop.map(f), ...(s.strike ? { strike: f(s.hit) - f(s.hit - s.strike) } : {}), sounds: (s.sounds || []).map(sd) });
+  return { ...c, steps: S.map(st), sounds: c.sounds.map(sd), duration: f(c.duration), sample: (time) => c.sample(g(time)) };
 }
 
 function compile(form, fixPerDeg) {

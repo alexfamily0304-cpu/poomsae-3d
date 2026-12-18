@@ -99,7 +99,7 @@ export const FORMS = [
     ],
   },
   {
-    id: 2, name: '태극 2장', gwae: '태', hanja: '兌', nature: '연못', lines: [1, 1, 0], beltName: '주황띠', belt: ['#e8792b'],
+    id: 2, tempo: 0.94, name: '태극 2장', gwae: '태', hanja: '兌', nature: '연못', lines: [1, 1, 0], beltName: '주황띠', belt: ['#e8792b'],
     about: '부드러우면서 단단한 연못. 얼굴지르기가 처음 나오고 앞차기가 늘어난다.',
     moves: [
       READY,
@@ -118,7 +118,7 @@ export const FORMS = [
     ],
   },
   {
-    id: 3, name: '태극 3장', gwae: '이', hanja: '離', nature: '불', lines: [1, 0, 1], beltName: '초록띠', belt: ['#3f9350'],
+    id: 3, tempo: 0.76, name: '태극 3장', gwae: '이', hanja: '離', nature: '불', lines: [1, 0, 1], beltName: '초록띠', belt: ['#3f9350'],
     about: '뜨겁고 밝은 불. 두번지르기와 손날 기술, 뒷굽이가 처음 나온다.',
     moves: [
       READY,
@@ -138,7 +138,7 @@ export const FORMS = [
     ],
   },
   {
-    id: 4, name: '태극 4장', gwae: '진', hanja: '震', nature: '우레', lines: [1, 0, 0], beltName: '파란띠', belt: ['#2f66b8'],
+    id: 4, tempo: 1.2, name: '태극 4장', gwae: '진', hanja: '震', nature: '우레', lines: [1, 0, 0], beltName: '파란띠', belt: ['#2f66b8'],
     about: '위엄 있는 우레. 제비품치기, 편손끝찌르기, 연속 옆차기가 나온다.',
     moves: [
       READY,
@@ -202,7 +202,7 @@ export const FORMS = [
     ],
   },
   {
-    id: 7, name: '태극 7장', gwae: '간', hanja: '艮', nature: '산', lines: [0, 0, 1], beltName: '빨간띠', belt: ['#c02d26'],
+    id: 7, tempo: 1.05, name: '태극 7장', gwae: '간', hanja: '艮', nature: '산', lines: [0, 0, 1], beltName: '빨간띠', belt: ['#c02d26'],
     about: '머물 곳에 머무는 산. 범서기와 주춤서기, 가위막기, 무릎치기가 나온다.',
     moves: [
       READY,
@@ -225,7 +225,7 @@ export const FORMS = [
     ],
   },
   {
-    id: 8, name: '태극 8장', gwae: '곤', hanja: '坤', nature: '땅', lines: [0, 0, 0], beltName: '국기원띠', belt: ['#c02d26', '#1c1a1c'],
+    id: 8, tempo: 1.35, name: '태극 8장', gwae: '곤', hanja: '坤', nature: '땅', lines: [0, 0, 0], beltName: '국기원띠', belt: ['#c02d26', '#1c1a1c'],
     about: '만물을 길러 내는 땅. 뛰어차기로 유급자 품새를 마무리한다.',
     moves: [
       READY,
@@ -282,7 +282,7 @@ export const FORMS = [
     ],
   },
   {
-    id: 10, key: 'keumgang', tab: '금강', mark: '山', name: '금강', gwae: '산', hanja: '山', nature: '유단자 품새', beltName: '검은띠', belt: ['#1b1a1d'],
+    id: 10, tempo: 1.26, key: 'keumgang', tab: '금강', mark: '山', name: '금강', gwae: '산', hanja: '山', nature: '유단자 품새', beltName: '검은띠', belt: ['#1b1a1d'],
     about: '금강석처럼 단단하고 산처럼 굳센 품새. 학다리서기로 하는 금강막기, 큰돌쩌귀, 산틀막기가 나온다.',
     moves: [
       tongmilgi('준비'),
@@ -307,7 +307,7 @@ export const FORMS = [
     ],
   },
   {
-    id: 11, key: 'taebaek', tab: '태백', mark: '工', name: '태백', gwae: '공', hanja: '工', nature: '유단자 품새', beltName: '검은띠', belt: ['#1b1a1d'],
+    id: 11, tempo: 1.21, key: 'taebaek', tab: '태백', mark: '工', name: '태백', gwae: '공', hanja: '工', nature: '유단자 품새', beltName: '검은띠', belt: ['#1b1a1d'],
     about: '밝고 높은 산, 백두산의 옛 이름을 딴 품새. 손날아래헤쳐막기, 금강몸통막기, 손목을 빼며 도는 등주먹치기가 나온다.',
     moves: [
       tongmilgi('준비'),
@@ -328,7 +328,7 @@ export const FORMS = [
     ],
   },
   {
-    id: 12, key: 'pyeongwon', tab: '평원', mark: '一', name: '평원', gwae: '일', hanja: '一', nature: '유단자 품새', beltName: '검은띠', belt: ['#1b1a1d'],
+    id: 12, tempo: 1.27, key: 'pyeongwon', tab: '평원', mark: '一', name: '평원', gwae: '일', hanja: '一', nature: '유단자 품새', beltName: '검은띠', belt: ['#1b1a1d'],
     about: '끝없이 펼쳐진 너른 들. 한 줄 위에서만 움직이며 뒤돌아옆차기, 멍에치기, 헤쳐산틀막기가 나온다.',
     moves: [
       s('준비', 'L', 'moa', 'F', 'gyeopson', 'L', { note: '왼손을 위로 겹친다' }),
@@ -342,7 +342,7 @@ export const FORMS = [
     ],
   },
   {
-    id: 13, key: 'sipjin', tab: '십진', mark: '十', name: '십진', gwae: '십', hanja: '十', nature: '유단자 품새', beltName: '검은띠', belt: ['#1b1a1d'],
+    id: 13, tempo: 1.25, key: 'sipjin', tab: '십진', mark: '十', name: '십진', gwae: '십', hanja: '十', nature: '유단자 품새', beltName: '검은띠', belt: ['#1b1a1d'],
     about: '오래 사는 열 가지(십장생)를 뜻한다. 열십자(十) 위를 움직이며 황소막기, 바위밀기, 쳇다리지르기가 나오고 기합을 세 번 넣는다.',
     moves: [
       READY,
@@ -371,7 +371,7 @@ export const FORMS = [
     ],
   },
   {
-    id: 14, key: 'jitae', tab: '지태', mark: '⊥', name: '지태', gwae: '지', hanja: '地', nature: '유단자 품새', beltName: '검은띠', belt: ['#1b1a1d'],
+    id: 14, tempo: 1.11, key: 'jitae', tab: '지태', mark: '⊥', name: '지태', gwae: '지', hanja: '地', nature: '유단자 품새', beltName: '검은띠', belt: ['#1b1a1d'],
     about: '땅을 딛고 하늘로 솟는 사람. 천천히 하는 올려막기와 바깥막기, 황소막기, 메주먹표적안치기, 학다리 옆차기가 나온다.',
     moves: [
       READY,
@@ -400,7 +400,7 @@ export const FORMS = [
     ],
   },
   {
-    id: 15, key: 'cheonkwon', tab: '천권', mark: '⊤', name: '천권', gwae: '천', hanja: '天', nature: '유단자 품새', beltName: '검은띠', belt: ['#1b1a1d'],
+    id: 15, tempo: 0.8, key: 'cheonkwon', tab: '천권', mark: '⊤', name: '천권', gwae: '천', hanja: '天', nature: '유단자 품새', beltName: '검은띠', belt: ['#1b1a1d'],
     about: '하늘의 힘. 날개펴기와 손을 돌려 하는 손날아래헤쳐막기로 시작해 손날비틀어막기와 바깥드러빼기, 휘둘러막기, 돌개표적안차기, 태산밀기가 나온다.',
     moves: [
       s('준비', 'L', 'moa', 'F', 'gyeopson', 'L', { note: '왼손을 위로 겹친다' }),
@@ -432,7 +432,7 @@ export const FORMS = [
     ],
   },
   {
-    id: 16, key: 'hansu', tab: '한수', mark: '水', name: '한수', gwae: '물', hanja: '水', nature: '유단자 품새', beltName: '검은띠', belt: ['#1b1a1d'],
+    id: 16, tempo: 1.4, key: 'hansu', tab: '한수', mark: '水', name: '한수', gwae: '물', hanja: '水', nature: '유단자 품새', beltName: '검은띠', belt: ['#1b1a1d'],
     about: '막힘없이 흐르는 물. 손날등몸통헤쳐막기, 물러서며 외산틀막기, 아금손, 제비품치기, 짓찧기가 나오고 양옆으로 똑같이 되풀이한다.',
     moves: [
       s('준비', 'L', 'moa', 'F', 'gyeopson', 'L', { note: '왼손을 위로 겹친다' }),
@@ -541,7 +541,7 @@ export const FORMS = [
     ],
   },
   { // 국기원 새 경연 품새. 용수철처럼 튀어 오르는 뜻
-    id: 19, key: 'nareusya', tab: '나르샤', mark: '昇', name: '나르샤', gwae: '나르샤', hanja: '나르샤', nature: '경연 품새', beltName: '검은띠', belt: ['#1b1a1d'],
+    id: 19, tempo: 0.9, key: 'nareusya', tab: '나르샤', mark: '昇', name: '나르샤', gwae: '나르샤', hanja: '나르샤', nature: '경연 품새', beltName: '검은띠', belt: ['#1b1a1d'],
     about: '날아오르다. 천천히 하는 앞차기와 옆차기, 뛰어뒤차기, 세 번 이어 차는 옆차기·돌려차기, 360·720 돌개차기와 뒤후려차기가 이어지는 경연 품새. 세계태권도연맹 경기에서는 "비각 3장"으로 쓴다.',
     moves: [
       READY,

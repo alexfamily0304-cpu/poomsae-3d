@@ -78,3 +78,15 @@ test('소리: 손을 맞대어 치는 동작에만 팍 소리가 나고, 천천�
     }
   }
 });
+
+test('빠르기(tempo): 고수 영상만큼 길이가 바뀌고, 시간 순서와 두번지르기 간격은 그대로다', () => {
+  for (const form of FORMS.filter((f) => f.tempo)) {
+    const a = compileForm({ ...form, tempo: 1 }), b = compileForm(form);
+    const span = (c) => c.steps.at(-2).t1 - c.steps[1].t0;
+    assert.ok(Math.abs(span(b) / span(a) - form.tempo) < 0.08, `${form.name} ${span(b) / span(a)}`);
+    b.steps.forEach((s, i) => {
+      assert.ok(s.t0 <= s.t1 && (!i || b.steps[i - 1].t1 <= s.t0 + 1e-9), `${form.name} ${s.n}`);
+      if (s.dbl === 1) assert.ok(Math.abs((b.steps[i + 1].hit - s.hit) - (a.steps[i + 1].hit - a.steps[i].hit)) < 1e-9, `${form.name} ${s.n}`);
+    });
+  }
+});
