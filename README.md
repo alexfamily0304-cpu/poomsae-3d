@@ -2,6 +2,12 @@
 
 태극 1장부터 8장까지와 고려, 금강, 태백, 평원, 십진, 지태, 천권, 한수, 일여, 비각, 나르샤, 새별, 힘차리, 어울림, 야망, 새아라, 한솔, 나래, 온누리, 그리고 옛 유급자 품새 팔괘 1~8장, 2007년 무렵의 시범 품새 한류와 옛 비각을 3D 수련생이 시연하는 사이트입니다.
 
+**바로 보기: https://alexfamily0304-cpu.github.io/poomsae-3d/**
+
+<img src="qr-code.png" alt="사이트로 가는 QR 코드" width="200">
+
+휴대폰 카메라로 QR 코드를 찍으면 사이트가 열립니다. `main`에 올리면 GitHub Actions가 검사와 빌드를 하고 GitHub Pages에 자동으로 올립니다(`.github/workflows/pages.yml`).
+
 ## 실행
 
 ```
