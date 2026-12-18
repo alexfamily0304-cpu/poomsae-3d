@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="description" content="태극 1장부터 8장, 그리고 고려·금강·태백·평원·십진·지태·천권·한수·일여·비각·나르샤·새별·힘차리·어울림·야망·새아라·한솔·나래·온누리, 팔괘 1~8장, 한류·옛 비각까지 3D 수련생의 시범을 원하는 방향과 속도로 보며 익히는 품새 교본" />
+  <title>품새 3D</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div id="stage"><canvas id="view" aria-label="3D 품새 시범 화면"></canvas></div>
+
+  <header id="top">
+    <h1>품새 3D</h1>
+    <nav id="cats" aria-label="품새 묶음"></nav>
+    <button id="full" type="button" aria-pressed="false" title="전체화면">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="enter" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path class="exit" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg><span>전체화면</span></button>
+    <button id="games" type="button" title="게임 하기">게임</button>
+    <nav id="forms" aria-label="품새 고르기"></nav>
+  </header>
+
+  <section id="now" aria-live="polite">
+    <p id="now-form"></p>
+    <p id="now-name"></p>
+    <p id="now-stance"></p>
+  </section>
+  <div id="kihap" aria-hidden="true">기합!</div>
+  <div id="cue" hidden aria-live="polite"><span>따라 해 보세요</span><b></b></div>
+
+  <button id="sound" type="button" aria-label="동작 소리" aria-pressed="true">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 9v6h4l5 4.500v-15L7.500 9z"/><path class="wave" d="M15.500 8.500a5 5 0 0 1 0 7M18 6a8.500 8.500 0 0 1 0 12"/><path class="off" d="m16 9.500 5 5m0-5-5 5"/></svg>
+  </button>
+
+  <button id="dobok" class="chip" type="button" aria-pressed="false">검은 도복</button>
+
+  <aside id="side" aria-label="동작 순서">
+    <div id="about"></div>
+    <ol id="moves"></ol>
+  </aside>
+
+  <div id="views" role="group" aria-label="보는 방향"></div>
+  <div id="zoom" role="group" aria-label="확대">
+    <button id="zoom-in" class="chip" type="button" aria-label="확대">＋ 확대</button>
+    <button id="zoom-out" class="chip" type="button" aria-label="축소">－ 축소</button>
+  </div>
+
+  <footer id="player">
+    <div id="track"><div id="ticks"></div><input id="seek" type="range" min="0" max="1" step="0.0001" value="0" aria-label="재생 위치" /></div>
+    <div id="controls">
+      <div class="keys">
+        <button id="prev" aria-label="이전 동작"><svg viewBox="0 0 24 24"><path d="M6 5h2.4v14H6zM19 5v14L9.5 12z"/></svg></button>
+        <button id="play" aria-label="재생"><svg viewBox="0 0 24 24"><path id="play-icon" d="M7 4.5v15l12.5-7.5z"/></svg></button>
+        <button id="next" aria-label="다음 동작"><svg viewBox="0 0 24 24"><path d="M15.6 5H18v14h-2.4zM5 5v14l9.500-7z"/></svg></button>
+      </div>
+      <span id="time"></span>
+      <div id="speeds" role="group" aria-label="재생 속도"></div>
+      <button id="follow" class="chip" aria-pressed="false" title="한 동작씩 보여 주고 따라 할 시간을 준다">따라하기</button>
+      <button id="loop" class="chip" aria-pressed="false" title="지금 동작만 되풀이">이 동작 반복</button>
+      <button id="list" class="chip" aria-pressed="false">동작 순서</button>
+    </div>
+  </footer>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
