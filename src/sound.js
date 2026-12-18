@@ -107,17 +107,31 @@ export function createVoice(ctx) {
   };
 }
 
+// 아이폰은 무음 스위치가 켜져 있으면 Web Audio 소리를 끈다.
+// 소리 없는 오디오를 함께 틀어 두면 "미디어 재생"으로 바뀌어 무음 스위치와 상관없이 들린다.
+function silentWav() {
+  const rate = 8000, n = 800, b = new DataView(new ArrayBuffer(44 + n));
+  const str = (o, t) => [...t].forEach((c, i) => b.setUint8(o + i, c.charCodeAt(0)));
+  str(0, 'RIFF'); b.setUint32(4, 36 + n, true); str(8, 'WAVEfmt '); b.setUint32(16, 16, true); b.setUint16(20, 1, true); b.setUint16(22, 1, true);
+  b.setUint32(24, rate, true); b.setUint32(28, rate, true); b.setUint16(32, 1, true); b.setUint16(34, 8, true); str(36, 'data'); b.setUint32(40, n, true);
+  for (let i = 0; i < n; i++) b.setUint8(44 + i, 128);
+  return URL.createObjectURL(new Blob([b], { type: 'audio/wav' }));
+}
+
 export function createSound() {
-  let ctx = null, voice = null, on = true;
+  let ctx = null, voice = null, on = true, keep = null;
   try { on = localStorage.getItem('poomsae-sound') !== 'off'; } catch { /* 저장소를 못 쓰면 켠 채로 시작 */ }
   return {
     get on() { return on; },
-    set(v) { on = v; if (!v) voice?.hush(); try { localStorage.setItem('poomsae-sound', v ? 'on' : 'off'); } catch { /* 이번에만 적용 */ } if (v) this.wake(); },
+    set(v) { on = v; if (!v) { voice?.hush(); keep?.pause(); } try { localStorage.setItem('poomsae-sound', v ? 'on' : 'off'); } catch { /* 이번에만 적용 */ } if (v) this.wake(); },
     // 브라우저는 사용자가 누른 뒤에만 소리를 허용한다. 재생 버튼을 누를 때 부른다
     wake() {
       if (!on || !window.AudioContext) return;
+      try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch { /* 지원하지 않는 브라우저 */ }
+      if (!keep) { keep = new Audio(silentWav()); keep.loop = true; keep.setAttribute('playsinline', ''); }
+      keep.play()?.catch?.(() => {});
       if (!ctx) { ctx = new AudioContext({ latencyHint: 'interactive' }); voice = createVoice(ctx); }
-      if (ctx.state === 'suspended') ctx.resume();
+      if (ctx.state !== 'running') ctx.resume()?.catch?.(() => {}); // 전화 등으로 끊겼을 때도 다시 켠다
     },
     play(kind, power, dur) { if (on && ctx?.state === 'running') voice[kind](ctx.currentTime + 0.002, power, dur); },
     hush() { voice?.hush(); },
