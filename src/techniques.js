@@ -382,7 +382,7 @@ T.sonnalGeumgang = { // m: 손날아래막기 하는 앞 팔, s: 머리 위로 �
 };
 // 일여
 T.geumgangDwit = { // 뒷굽이 금강막기. m: 올려막는 팔, s: 앞으로 내려막는 팔
-  ko: '금강막기', both: true, seconds: 5, hold: 0.6, prep: { m: OPP_HIP, s: OPP_SHOULDER },
+  ko: '금강막기', both: true, seconds: 3.6, hold: 0.6, prep: { m: OPP_HIP, s: OPP_SHOULDER },
   end: { m: h([-0.03, 0.32, 0.18], [0, 0.3, 1], [1, 0.15, 0.3]), s: LOW_END }, twist: 0,
 };
 T.eotgeoreoEolgul = { // m: 앞(바깥)에 놓이는 손
