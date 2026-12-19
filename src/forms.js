@@ -576,7 +576,7 @@ export const FORMS = [
       k('36', 'L', 'yeop', { turn: 1, name: '뒤후려차기' }),
       k('37', 'L', 'yeop', { turn: 1, air: 0.3, fold: 0.36, back: 0.06, name: '돌개 뒤후려차기' }),
       s('38', 'R', 'dwitgubi', 'BR', 'sonnalGeodeureoSlow', 'R', { name: '손날거들어바깥막기', note: '천천히, 오른쪽 뒤 대각선' }),
-      s('39', 'R', 'apgubi', 'BR', 'gawiSlow', 'R', { mv: 'L', name: '손날가위막기', note: '천천히' }),
+      s('39', 'R', 'apgubi', 'BR', 'sonnalGawiSlow', 'R', { mv: 'L', name: '손날가위막기', note: '천천히' }),
       s('40', 'R', 'dwitgubi', 'BR', 'sonnalNaeryeoHan', 'R'), s('41', 'R', 'apgubi', 'BR', 'jireugi', 'L', { mv: 'L', quick: true, name: '반대지르기' }),
       s('42', 'L', 'dwitgubi', 'FL', 'momGuard', 'L', { cw: true, name: '겨룸새', note: '왼쪽 앞 대각선으로 돈다' }),
       k('43', 'L', 'dollyeo'), land('43', 'L', 'FL'), k('44', 'R', 'dollyeo'), land('44', 'R', 'FL'),

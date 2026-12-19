@@ -404,6 +404,11 @@ T.palgupDwi = { ko: '팔굽뒤치기', bodyAll: true, prep: { m: T.palgupYeop.en
 T.sonnalSlow = { ...T.sonnal, seconds: 3, hold: 0.3 };
 T.jireugiSlow = { ...T.jireugi, seconds: 3, hold: 0.3 };
 T.gawiSlow = { ...T.gawi, seconds: 3, hold: 0.3 };
+// 손날가위막기: 가위막기와 같은 길로 가되 두 손 모두 손날(편 손)
+T.sonnalGawiSlow = {
+  ...T.gawiSlow, ko: '손날가위막기',
+  prep: { m: open(T.gawi.prep.m), s: open(T.gawi.prep.s) }, end: { m: open(T.gawi.end.m), s: open(T.gawi.end.s) },
+};
 T.sonnalNaeryeoSlow = { ...T.sonnalNaeryeoHan, seconds: 3, hold: 0.3 };
 // 새별·힘차리
 T.momGuardSlow = { ...T.momGuard, seconds: 3, hold: 0.3 };
