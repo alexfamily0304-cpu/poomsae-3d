@@ -748,8 +748,8 @@ export const FORMS = [
     ],
   },
   { // 국기원 새 경연 품새. 글로 된 순서가 없어 시범 영상을 보고 만든 근사치
-    id: 23, key: 'yamang', tab: '야망', mark: '望', name: '야망', gwae: '야망', hanja: '야망', nature: '경연 품새', beltName: '검은띠', belt: ['#1b1a1d'],
-    about: '큰 꿈. 세계를 향한 꿈을 품는다는 뜻. 학다리 금강막기, 헤쳐산틀막기, 뛰어옆차기, 360 돌개차기가 나오고 천천히 하는 금강막기로 끝난다. (영상을 보고 만든 근사치)',
+    id: 23, tempo: 1.68, key: 'yamang', tab: '야망', mark: '望', name: '야망', gwae: '야망', hanja: '야망', nature: '경연 품새', beltName: '검은띠', belt: ['#1b1a1d'],
+    about: '큰 꿈. 세계를 향한 꿈을 품는다는 뜻. 학다리 금강막기, 헤쳐산틀막기, 뛰어옆차기, 360 돌개차기가 나오고 천천히 하는 금강막기를 좌우 한 번씩 하고 끝난다. (영상을 보고 만든 근사치)',
     moves: [
       READY,
       s('1', 'L', 'apgubi', 'L', 'ollyeo', 'L'), s('2', 'L', 'beom', 'L', 'momGuard', 'L', { name: '겨룸새' }),
@@ -763,7 +763,7 @@ export const FORMS = [
       s('11', 'R', 'apseogi', 'B', 'momGuard', 'R', { name: '물러서기' }),
       s('12', 'L', 'hakdari', 'B', 'geumgang', 'L', { name: '학다리 금강막기', note: '오래 버틴다' }),
       k('13', 'L', 'yeop'), land('13', 'L', 'B'),
-      s('14', 'R', 'dwitgubi', 'R', 'sonnalGeodeureo', 'R', { cw: true }),
+      s('14', 'R', 'dwitgubi', 'R', 'sonnalGeodeureoSlow', 'R', { cw: true, name: '손날거들어막기', note: '천천히' }),
       k('15', 'L', 'ap'), land('15', 'L', 'R'),
       s('16', 'L', 'apseogi', 'L', 'guard', 'L', { ccw: true, quick: true, name: '돌아서기' }),
       k('16', 'R', 'yeop', { ...J, kihap: true, name: '뛰어옆차기' }),
@@ -773,11 +773,13 @@ export const FORMS = [
       k('24', 'R', 'dollyeo', { turn: 1, ...J, kihap: true, name: '360 돌개차기' }),
       s('25', 'L', 'juchumF', 'F', 'eotgeoreoEolgul', 'L'),
       t('26', 'geumgangSlow', 'L', { name: '금강막기', note: '천천히' }),
+      t('27', 'eotgeoreoEolgul', 'R', { name: '엇걸어얼굴막기' }),
+      t('28', 'geumgangSlow', 'R', { name: '금강막기', note: '천천히, 반대쪽' }),
       baro(),
     ],
   },
   { // 국기원 새 경연 품새. 글로 된 순서가 없어 시범 영상을 보고 만든 근사치
-    id: 24, key: 'saeara', tab: '새아라', mark: '十', name: '새아라', gwae: '새아라', hanja: '새아라', nature: '경연 품새', beltName: '검은띠', belt: ['#1b1a1d'],
+    id: 24, tempo: 2.04, key: 'saeara', tab: '새아라', mark: '十', name: '새아라', gwae: '새아라', hanja: '새아라', nature: '경연 품새', beltName: '검은띠', belt: ['#1b1a1d'],
     about: '새롭게 피어나다. 겹손준비로 천천히 시작해 높이 앞차기, 무릎치기, 뒤차기, 뒤후려차기, 뛰어앞차기가 십자 모양 길을 따라 나온다. (영상을 보고 만든 근사치)',
     moves: [
       s('준비', 'L', 'moa', 'F', 'gyeopson', 'L', { note: '천천히' }),
@@ -854,7 +856,7 @@ export const FORMS = [
     ],
   },
   { // 국기원 새 경연 품새. 글로 된 순서가 없어 시범 영상을 보고 만든 근사치
-    id: 26, key: 'narae', tab: '나래', mark: '翼', name: '나래', gwae: '나래', hanja: '나래', nature: '경연 품새', beltName: '검은띠', belt: ['#1b1a1d'],
+    id: 26, tempo: 2.21, key: 'narae', tab: '나래', mark: '翼', name: '나래', gwae: '나래', hanja: '나래', nature: '경연 품새', beltName: '검은띠', belt: ['#1b1a1d'],
     about: '날개. 천천히 날개를 펴며 시작하고 날개를 펴며 끝난다. 양옆으로 손날막기와 등주먹, 앞으로 뛰어앞차기와 팔굽표적치기, 범서기 막기가 나온다. (영상을 보고 만든 근사치)',
     moves: [
       READY,
@@ -877,7 +879,7 @@ export const FORMS = [
     ],
   },
   { // 국기원 새 경연 품새. 글로 된 순서가 없어 시범 영상을 1초씩 끊어 보고 만든 근사치
-    id: 27, key: 'onnuri', tab: '온누리', mark: '界', name: '온누리', gwae: '온누리', hanja: '온누리', nature: '경연 품새', beltName: '검은띠', belt: ['#1b1a1d'],
+    id: 27, tempo: 1.58, key: 'onnuri', tab: '온누리', mark: '界', name: '온누리', gwae: '온누리', hanja: '온누리', nature: '경연 품새', beltName: '검은띠', belt: ['#1b1a1d'],
     about: '온 세상. 두 팔을 머리 위로 올렸다 천천히 모으며 시작해 손날막기, 무릎치기, 뒤차기, 엇걸어막기가 나오고, 바닥에 손을 짚고 앉아 차기를 한 뒤 날개를 펴고 끝난다. (영상을 보고 만든 근사치)',
     moves: [
       s('준비', 'L', 'moa', 'F', 'gyeopson', 'L', { note: '두 팔을 머리 위로 올렸다가 천천히 모은다' }),

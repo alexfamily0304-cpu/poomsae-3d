@@ -50,7 +50,7 @@ npm test         # 동작 데이터와 자세 검사
 - 나르샤 순서(51동작): [Taekwondo Wiki 나르샤 설명](https://taekwondo.fandom.com/wiki/Nareusya) (영상을 보고 적은 초안). 비각·나르샤 같은 경연 품새는 초록 도복을 입고, 도복 버튼으로 주황 도복으로 바꾼다
 - 새별 순서(59동작): [Taekwondo Wiki 새별 설명](https://taekwondo.fandom.com/wiki/Saebyeol), 힘차리 순서(86동작): [Taekwondo Wiki 힘차리 설명](https://taekwondo.fandom.com/wiki/Himchari). 둘 다 영상을 보고 적은 초안이다
 - 어울림 순서(56동작): [Taekwondo Wiki 어울림 설명](https://taekwondo.fandom.com/wiki/Eoullim) (영상을 보고 적은 초안). 기합 자리는 설명에 없어 41·56번으로 정했다
-- 야망(26동작): 글로 된 순서를 찾지 못해 [국기원 야망 시범 영상](https://www.youtube.com/watch?v=t8lUAEmbAvA)을 1초씩 끊어 보고 만든 근사치. 기합 자리(16·24번)도 짐작이다
+- 야망(28동작): 글로 된 순서를 찾지 못해 [국기원 야망 시범 영상](https://www.youtube.com/watch?v=t8lUAEmbAvA)과 [WTU 야망 전체 시범](https://www.youtube.com/watch?v=1Ys0Ek2eGPs)을 1초씩 끊어 보고 만든 근사치. 기합 자리(16·24번)도 짐작이다
 - 새아라(27동작): 야망처럼 [국기원 새아라 시범 영상](https://www.youtube.com/watch?v=uemsvmFmqeA)을 1초씩 끊어 보고 만든 근사치. 게임 목록에는 띠 묶기와 피구가 있다
 - 한솔 순서(63동작): [Taekwondo Wiki 한솔 설명](https://taekwondo.fandom.com/wiki/Hansol) (영상을 보고 적은 초안). 두 번째 기합 자리(61번)는 짐작이다
 - 나래(25동작): 글로 된 순서가 없어 [국기원 나래 시범 영상](https://www.youtube.com/watch?v=EcUxmg5W8yQ)을 끊어 보고 만든 근사치. 기합 자리도 짐작
