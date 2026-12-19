@@ -310,8 +310,8 @@ function compile(form, fixPerDeg) {
     } else if (move.type === 'hands') {
       const tech = TECHNIQUES[move.tech];
       let p = move.quick ? 0.16 : 0.28, e = p + (move.quick ? 0.17 : 0.2), total = e + (move.quick ? 0.2 : 0.45);
-      if (move.dbl === 1) { p = 0.16; e = p + 0.15; total = e + DBL.gap; }
-      if (move.dbl === 2) { p = DBL.prep; e = p + DBL.hit; total = e + 0.5; }
+      if (move.dbl === 1) { p = move.fast ? 0.08 : 0.16; e = p + (move.fast ? 0.1 : 0.15); total = e + DBL.gap; } // fast: 십진처럼 몰아서 빠르게
+      if (move.dbl === 2) { p = DBL.prep; e = p + (move.fast ? 0.09 : DBL.hit); total = e + 0.5; }
       if (tech.prepSeconds) { p = tech.prepSeconds; e = p + 0.2; total = e + (tech.hold || 0.45); } // 천천히 모았다가 빠르게 친다
       if (tech.seconds) { p = 0.5; e = p + tech.seconds; total = e + (tech.hold || 0.45); }
       doHands(move, t0, t0 + p, t0 + e);

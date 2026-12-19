@@ -19,7 +19,7 @@ const t = (n, tech, arm, o = {}) => ({ type: 'hands', n, tech, arm, ...o });
 const k = (n, foot, kick, o = {}) => ({ type: 'kick', n, foot, kick, ...o });
 const land = (n, f, d, o = {}) => s(n, f, 'apseogi', d, 'guard', f, { quick: true, name: '내려딛기', ...o });
 const J = { air: 0.3, fold: 0.36, back: 0.06 }; // 뛰어 차기
-const two = (n, a) => [t(n, 'jireugi', a, { dbl: 1, name: '두번지르기 ①' }), t(n, 'jireugi', a === 'R' ? 'L' : 'R', { dbl: 2, name: '두번지르기 ②' })];
+const two = (n, a, o = {}) => [t(n, 'jireugi', a, { dbl: 1, name: '두번지르기 ①', ...o }), t(n, 'jireugi', a === 'R' ? 'L' : 'R', { dbl: 2, name: '두번지르기 ②', ...o })];
 
 const READY = s('준비', 'L', 'naranhi', 'F', 'junbi', 'L', { name: '기본준비' });
 const baro = (o = {}) => s('바로', 'L', 'naranhi', 'F', 'junbi', 'L', { name: '기본준비', mv: 'L', ...o });
@@ -69,7 +69,7 @@ const sipjinSide = (n, f, d) => {
   const b = f === 'L' ? 'R' : 'L', o = { look: d === 'L' ? -90 : 90, row: true };
   return [
     s(`${n}`, f, 'dwitgubi', d, 'sonbadakBakkat', f), t(`${n + 1}`, 'palmokDollyeo', f, { note: '5초 동안 천천히' }),
-    s(`${n + 1}`, f, 'apgubi', d, 'pyeonsonEopeo', b), ...two(`${n + 1}`, f),
+    s(`${n + 1}`, f, 'apgubi', d, 'pyeonsonEopeo', b, { flow: true }), ...two(`${n + 1}`, f, { fast: true, note: '빠르게' }),
     s(`${n + 2}`, b, 'juchumF', 'B', 'hechyeoSanteul', b, o),
     s(`${n + 3}`, f, 'kkoaF', 'B', 'pyojeokJapgi', f, { ...o, quick: true, name: '앞꼬아서기 표적잡기' }),
     s(`${n + 3}`, b, 'juchumF', 'B', 'danggyeoYeop', b, { ...o, kihap: true }),
@@ -351,7 +351,7 @@ export const FORMS = [
       s('6', 'L', 'moa', 'R', 'meonge', 'L', { keep: true, quick: true, name: '모아서기', note: '왼발을 끌어 모은다' }),
       ...sipjinSide(6, 'R', 'R'),
       s('11', 'R', 'dwitgubi', 'B', 'sonbadakBakkat', 'R'), t('12', 'palmokDollyeo', 'R', { note: '5초 동안 천천히' }),
-      s('12', 'R', 'apgubi', 'B', 'pyeonsonEopeo', 'L'), ...two('12', 'R'),
+      s('12', 'R', 'apgubi', 'B', 'pyeonsonEopeo', 'L', { flow: true }), ...two('12', 'R', { fast: true, note: '빠르게' }),
       s('13', 'L', 'dwitgubi', 'B', 'sonnalNaeryeo', 'L'),
       s('14', 'R', 'apgubi', 'B', 'bawi', 'R', { note: '5초 동안 천천히 민다' }),
       s('14', 'R', 'juchumF', 'F', 'sonnalDeungHechyeo', 'R', { ccw: true }),
