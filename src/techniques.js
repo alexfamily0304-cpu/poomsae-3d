@@ -206,7 +206,7 @@ export const TECHNIQUES = {
   batangTeok: { ko: '바탕손턱치기', prep: { m: o([0.19, -0.35, 0.03], [0, 1, 0], [0.12, 0.1, -1]), s: REACH_MID }, end: { m: o([0.0, 0.09, 0.50], [0, 0.1, 1], [0.7, -0.8, 0], { dir: [-0.15, 1, 0.2] }), s: HIP }, twist: 20, prepTwist: -12 },
   sonnalAnMakgi: { ko: '손날안막기', prep: { m: o([0.40, 0.10, 0.0], [0, 0.2, 1], [0.7, -0.8, -0.3]), s: REACH_MID }, end: { m: o([0.0, 0.0, 0.38], [0.1, 0.35, -1], [0.45, -1, 0.1]), s: HIP }, twist: 8, prepTwist: -14 },
   geumgang: { // m: 올려막는 팔, s: 시선 쪽으로 내려막는 팔. 엇건 뒤 천천히 갈라진다
-    ko: '금강막기', both: true, seconds: 5.5, hold: 1.8, lookLate: true, prep: { m: OPP_HIP, s: OPP_SHOULDER },
+    ko: '금강막기', both: true, seconds: 7.6, hold: 1.8, lookLate: true, prep: { m: OPP_HIP, s: OPP_SHOULDER },
     path: {
       m: [[0.35, -0.12, -0.25, 0.22], [0.55, -0.12, -0.08, 0.27], [0.74, -0.10, 0.15, 0.27]],
       s: [[0.35, -0.14, -0.05, 0.20], [0.55, -0.02, -0.18, 0.22], [0.74, 0.18, -0.34, 0.23]],
@@ -417,10 +417,10 @@ T.sonnalPalgup = { ko: '손날막으며 팔굽안치기', prep: { m: T.sonnal.pr
 // 어울림
 T.geodeureoNaeryeoSlow = { ...T.geodeureoNaeryeo, seconds: 3, hold: 0.3 };
 // 야망
-T.geumgangSlow = { ...T.geumgang, seconds: 5, hold: 0.4 };
+T.geumgangSlow = { ...T.geumgang, seconds: 7.5, hold: 0.4 };
 // 한솔
 T.bakkatSlow = { ...T.bakkat, seconds: 3, hold: 0.3 };
-TECHNIQUES.geumgangFast = { ko: '금강막기', both: true, bodyAll: true, prep: TECHNIQUES.geumgang.prep, end: TECHNIQUES.geumgang.end, twist: 0 };
+TECHNIQUES.geumgangFast = { ko: '금강막기', both: true, bodyAll: true, swing: 0.08, prep: TECHNIQUES.geumgang.prep, end: TECHNIQUES.geumgang.end, twist: 0 };
 
 const KICK_GUARD = h([0.15, -0.17, 0.25], IN, [0.5, -1, -0.4]);
 const WIDE_GUARD = h([0.22, -0.28, 0.16], IN, [0.6, -0.8, -0.5]);

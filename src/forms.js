@@ -60,7 +60,7 @@ const pyeongwonHalf = (n, a, d) => {
     s(`${n + 2}`, a, 'juchumF', 'F', 'eolgulYeop', a, o),
     s(`${n + 3}`, a, 'juchumF', 'F', 'danggyeoDeung', a, { stomp: true, row: true, kihap: true, flow: true, note: '짓찧으며' }), t(`${n + 3}`, 'deungGeodeureo', b, { quick: true, note: '빠르게 이어서' }),
     s(`${n + 4}`, b, 'kkoaF', 'F', 'meonge', b, o), s(`${n + 5}`, a, 'juchumF', 'F', 'hechyeoSanteul', a, o),
-    s(`${n + 6}`, a, 'hakdariYeop', back, 'geumgangFast', b), t(`${n + 6}`, 'jageunDol', a),
+    s(`${n + 6}`, a, 'hakdariYeop', back, 'geumgangFast', b, { quick: true }), t(`${n + 6}`, 'jageunDol', a),
   ];
 };
 
